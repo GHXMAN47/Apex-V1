@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neon Green Dark Mode Palette -->
+    <color name="editor_background">#090C0B</color>
+    <color name="editor_surface">#121715</color>
+    <color name="ic_launcher_background">#000002</color>
+    
+    <!-- Neon Green Primary Colors -->
+    <color name="primary_neon">#00E676</color>
+    <color name="primary_neon_dark">#00C853</color>
+    <color name="secondary_neon">#00897B</color>
+    <color name="accent_neon">#006064</color>
+    
+    <!-- White UI Elements -->
+    <color name="white">#FFFFFF</color>
+    <color name="white_10">#FFFFFF1A</color>
+    <color name="white_20">#FFFFFF33</color>
+    <color name="white_40">#FFFFFF66</color>
+    <color name="white_60">#FFFFFF99</color>
+    <color name="white_80">#FFFFFFCC</color>
+    
+    <!-- Dark Mode Backgrounds -->
+    <color name="dark_bg_primary">#090C0B</color>
+    <color name="dark_bg_secondary">#121715</color>
+    <color name="dark_bg_tertiary">#1E241D</color>
+    <color name="dark_bg_disabled">#2C3530</color>
+    
+    <!-- Neon Green Text and Icons -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3B3B3</color>
+    <color name="text_disabled">#666666</color>
+    <color name="neon_green_primary">#00E676</color>
+    <color name="neon_green_secondary">#00C853</color>
+    
+    <!-- Buttons and Interactive Elements -->
+    <color name="button_background">#00E676</color>
+    <color name="button_background_disabled">#00897B</color>
+    <color name="button_text">#000000</color>
+    
+    <!-- Borders and Dividers -->
+    <color name="border_light">#33FFFFFF</color>
+    <color name="border_medium">#4DFFFFFF</color>
+    <color name="border_dark">#555555</color>
+    
+    <!-- Status Colors -->
+    <color name="success">#00C853</color>
+    <color name="warning">#FFFF00</color>
+    <color name="error">#F44336</color>
+    
+    <!-- Clip Editor Theme Colors -->
+    <color name="clip_background">#090C0B</color>
+    <color name="clip_surface">#121715</color>
+    <color name="clip_accent">#00E676</color>
+    <color name="clip_primary_text">#FFFFFF</color>
+    <color name="clip_secondary_text">#B3B3B3</color>
+    <color name="black">#FF000000</color>
+</resources>

@@ -1,0 +1,45 @@
+name: Build Apex-V1 APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Download Latest Apktool
+        run: |
+          wget -q https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool -O apktool
+          wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -O apktool.jar
+          chmod +x apktool
+          sudo mv apktool apktool.jar /usr/local/bin/
+
+      - name: Build APK from app_src
+        run: |
+          apktool b app_src -o unsigned.apk
+
+      - name: Align and Sign APK
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          $BUILD_TOOLS/zipalign -p -f 4 unsigned.apk aligned.apk
+          keytool -genkey -v -keystore debug.jks -storepass 123456 -keypass 123456 -alias apex -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Apex, OU=Dev, O=Apex, L=IN, S=PB, C=IN"
+          $BUILD_TOOLS/apksigner sign --ks debug.jks --ks-pass pass:123456 --ks-key-alias apex --out Apex-V1.apk aligned.apk
+          $BUILD_TOOLS/apksigner verify Apex-V1.apk
+
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Apex-V1-Signed-APK
+          path: Apex-V1.apk

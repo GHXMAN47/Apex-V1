@@ -1,0 +1,4 @@
+*.apk
+*.jks
+app_src/build/
+app_src/dist/
